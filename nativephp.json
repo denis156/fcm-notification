@@ -1,0 +1,98 @@
+{
+    "name": "denis156/fcm-notification",
+    "version": "1.0.0",
+    "description": "Plugin NativePHP untuk integrasi Firebase Cloud Messaging (FCM) dan pengambilan token notifikasi perangkat.",
+    "namespace": "FcmNotification",
+    "keywords": [
+        "nativephp",
+        "fcm",
+        "notification",
+        "token"
+    ],
+    "category": "utilities",
+    "license": "MIT",
+    "pricing": {
+        "type": "free"
+    },
+    "author": {
+        "name": "denis156",
+        "email": "aritroya41@gmail.com",
+        "url": "https://github.com/denis156"
+    },
+    "homepage": "",
+    "repository": "",
+    "funding": [],
+    "platforms": [
+        "android"
+    ],
+    "icon": "resources/icon.png",
+    "screenshots": [],
+    "bridge_functions": [
+        {
+            "name": "FcmNotification.Execute",
+            "android": "com.nativephp.plugins.fcm_notification.FcmNotificationFunctions.Execute",
+            "description": "Menjalankan fungsi utama integrasi FCM"
+        },
+        {
+            "name": "FcmNotification.GetStatus",
+            "android": "com.nativephp.plugins.fcm_notification.FcmNotificationFunctions.GetStatus",
+            "description": "Mendapatkan status layanan notifikasi saat ini"
+        },
+        {
+            "name": "FcmNotification.GetToken",
+            "android": "com.nativephp.plugins.fcm_notification.FcmNotificationFunctions.GetToken",
+            "description": "Mengambil token FCM perangkat"
+        },
+        {
+            "name": "FcmNotification.RequestPermission",
+            "android": "com.nativephp.plugins.fcm_notification.FcmNotificationFunctions.RequestPermission",
+            "description": "Meminta izin notifikasi dari pengguna"
+        }
+    ],
+    "android": {
+        "min_version": 21,
+        "permissions": [
+            "android.permission.INTERNET",
+            "android.permission.POST_NOTIFICATIONS"
+        ],
+        "plugins": [
+            {
+                "id": "com.google.gms.google-services",
+                "version": "4.4.2"
+            }
+        ],
+        "dependencies": {
+            "implementation": [
+                "com.google.firebase:firebase-messaging:24.1.0",
+                "com.google.firebase:firebase-core:21.1.1"
+            ]
+        },
+        "activities": [],
+        "services": [
+            {
+                "name": "com.nativephp.plugins.fcm_notification.FcmNotificationService",
+                "exported": false,
+                "intent-filters": [
+                    {
+                        "action": "com.google.firebase.MESSAGING_EVENT"
+                    }
+                ]
+            }
+        ],
+        "meta_data": []
+    },
+    "ios": {
+        "min_version": 15
+    },
+    "assets": {
+        "android": []
+    },
+    "secrets": [],
+    "events": [
+        "Denis156\\FcmNotification\\Events\\FcmNotificationCompleted"
+    ],
+    "service_provider": "Denis156\\FcmNotification\\FcmNotificationServiceProvider",
+    "hooks": {
+        "copy_assets": "denis156:fcm-notification:copy-assets"
+    }
+}
