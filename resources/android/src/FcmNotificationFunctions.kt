@@ -62,7 +62,7 @@ object FcmNotificationFunctions {
                 BridgeResponse.success(mapOf("token" to token))
             } catch (e: Exception) {
                 Log.e("FCM_PLUGIN", "GetToken Error: ${e.message}")
-                BridgeResponse.error(e.message ?: "Gagal mengambil token")
+                BridgeResponse.error(BridgeError.ExecutionFailed(e.message ?: "Gagal mengambil token"))
             }
         }
     }
