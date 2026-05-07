@@ -88,13 +88,24 @@ export async function requestPermission(): Promise<any> {
 }
 
 /**
+ * Membuka halaman pengaturan notifikasi aplikasi.
+ * @returns {Promise<any>}
+ */
+export async function openSettings(): Promise<any> {
+    const result = await bridgeCall('FcmNotification.OpenSettings');
+
+    return result.status;
+}
+
+/**
  * FcmNotification namespace object
  */
 export const fcmNotification = {
     getToken,
     execute,
     getStatus,
-    requestPermission
+    requestPermission,
+    openSettings
 };
 
 export default fcmNotification;

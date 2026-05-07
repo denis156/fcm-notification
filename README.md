@@ -14,6 +14,7 @@ Plugin open-source untuk mengintegrasikan Firebase Cloud Messaging (FCM) ke dala
 
 - **Manajemen Izin Real-time**: Mengecek status 'saklar' notifikasi di semua versi Android secara akurat.
 - **Auto-dialog (Android 13+)**: Memicu dialog permintaan izin `POST_NOTIFICATIONS` secara runtime sesuai kebijakan Google terbaru.
+- **Bypass ke Pengaturan**: Membuka halaman pengaturan aplikasi langsung jika izin ditolak atau ingin dikonfigurasi manual.
 - **Pengambilan Token FCM**: Mengambil registrasi token unik dengan penanganan error yang kuat.
 - **Otomatisasi Aset**: Hook bawaan untuk menyalin file kredensial (`google-services.json`) ke folder build native.
 - **V3 Bridge Standards**: Menggunakan struktur direktori `resources/` yang kompatibel dengan NativePHP Plugin Kit.
@@ -66,7 +67,10 @@ if ($status !== 'granted') {
     FcmNotification::requestPermission();
 }
 
-// 3. Mengambil Token FCM untuk dikirim ke backend
+// 3. Buka halaman pengaturan aplikasi (Jika user menolak izin sebelumnya)
+FcmNotification::openSettings();
+
+// 4. Mengambil Token FCM untuk dikirim ke backend
 $token = FcmNotification::getToken();
 ```
 
@@ -79,6 +83,9 @@ import { fcmNotification } from '@denis156/fcm-notification';
 
 // Ambil status izin
 const status = await fcmNotification.getStatus();
+
+// Buka pengaturan
+await fcmNotification.openSettings();
 
 // Ambil token
 const token = await fcmNotification.getToken();

@@ -47,6 +47,11 @@
             "name": "FcmNotification.RequestPermission",
             "android": "com.denis156.plugins.fcm_notification.FcmNotificationFunctions.RequestPermission",
             "description": "Meminta izin notifikasi dari pengguna"
+        },
+        {
+            "name": "FcmNotification.OpenSettings",
+            "android": "com.denis156.plugins.fcm_notification.FcmNotificationFunctions.OpenSettings",
+            "description": "Membuka halaman pengaturan notifikasi aplikasi"
         }
     ],
     "android": {

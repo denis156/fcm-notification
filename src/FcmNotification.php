@@ -80,6 +80,30 @@ class FcmNotification
     }
 
     /**
+     * Membuka halaman pengaturan notifikasi aplikasi.
+     */
+    public function openSettings(): ?string
+    {
+        if (! function_exists('nativephp_call')) {
+            Log::warning('FcmNotification: Fungsi nativephp_call tidak ditemukan.');
+
+            return null;
+        }
+
+        $result = \nativephp_call('FcmNotification.OpenSettings', '{}');
+
+        if ($result) {
+            $decoded = json_decode($result);
+
+            return $decoded->data->status ?? $decoded->status ?? null;
+        }
+
+        Log::error('FcmNotification: Gagal membuka pengaturan. Tidak ada respon dari native bridge.');
+
+        return null;
+    }
+
+    /**
      * Mengambil token FCM perangkat.
      */
     public function getToken(): ?string

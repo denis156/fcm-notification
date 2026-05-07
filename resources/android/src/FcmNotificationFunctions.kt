@@ -15,6 +15,8 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.app.NotificationManagerCompat
 import android.os.Build
+import android.provider.Settings
+import android.content.Intent
 
 object FcmNotificationFunctions {
 
@@ -93,6 +95,28 @@ object FcmNotificationFunctions {
 
             val isEnabled = if (context != null) NotificationManagerCompat.from(context).areNotificationsEnabled() else false
             return BridgeResponse.success(mapOf("status" to if (isEnabled) "granted" else "denied"))
+        }
+    }
+
+    class OpenSettings(vararg args: Any) : BridgeFunction {
+        override fun execute(parameters: Map<String, Any>): Map<String, Any> {
+            val activity = getActivity()
+
+            if (activity != null) {
+                val intent = Intent()
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    intent.action = Settings.ACTION_APP_NOTIFICATION_SETTINGS
+                    intent.putExtra(Settings.EXTRA_APP_PACKAGE, activity.packageName)
+                } else {
+                    intent.action = "android.settings.APP_NOTIFICATION_SETTINGS"
+                    intent.putExtra("app_package", activity.packageName)
+                    intent.putExtra("app_uid", activity.applicationInfo.uid)
+                }
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                activity.startActivity(intent)
+                return BridgeResponse.success(mapOf("status" to "opening_settings"))
+            }
+            return BridgeResponse.error(BridgeError.ExecutionFailed("Activity not found"))
         }
     }
 }

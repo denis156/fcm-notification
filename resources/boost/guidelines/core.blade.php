@@ -11,12 +11,16 @@ use Denis156\FcmNotification\Facades\FcmNotification;
 // 1. Cek status izin notifikasi saat ini ('granted' atau 'denied')
 $status = FcmNotification::getStatus();
 
-// 2. Minta izin notifikasi (Memicu dialog di Android 13+)
+// 2. Minta izin notifikasi (Memicu dialog sistem di Android 13+)
 if ($status !== 'granted') {
     FcmNotification::requestPermission();
 }
 
-// 3. Ambil token FCM perangkat
+// 3. Buka halaman pengaturan aplikasi (Setting sistem Android)
+// Gunakan ini jika user sudah pernah menolak izin atau butuh pengaturan manual
+FcmNotification::openSettings();
+
+// 4. Ambil token FCM perangkat
 $token = FcmNotification::getToken();
 ```
 
@@ -33,6 +37,9 @@ const status = await fcmNotification.getStatus();
 if (status !== 'granted') {
     await fcmNotification.requestPermission();
 }
+
+// Buka pengaturan aplikasi
+await fcmNotification.openSettings();
 
 // Ambil token perangkat
 const token = await fcmNotification.getToken();
