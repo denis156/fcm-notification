@@ -1,4 +1,4 @@
-package com.nativephp.plugins.fcm_notification
+package com.denis156.plugins.fcm_notification
 
 import androidx.fragment.app.FragmentActivity
 import android.content.Context
@@ -17,7 +17,7 @@ import androidx.core.app.NotificationManagerCompat
 import android.os.Build
 
 object FcmNotificationFunctions {
-    
+
     // Fungsi pembantu untuk mengambil context/activity dari MainActivity.instance
     private fun getContext(): Context? {
         return MainActivity.instance?.applicationContext ?: MainActivity.instance
@@ -36,7 +36,7 @@ object FcmNotificationFunctions {
     class GetStatus(vararg args: Any) : BridgeFunction {
         override fun execute(parameters: Map<String, Any>): Map<String, Any> {
             val context = getContext()
-            
+
             if (context == null) {
                 Log.e("FCM_PLUGIN", "GetStatus: MainActivity instance is NULL")
                 return BridgeResponse.success(mapOf("status" to "denied"))
@@ -71,7 +71,7 @@ object FcmNotificationFunctions {
         override fun execute(parameters: Map<String, Any>): Map<String, Any> {
             val activity = getActivity()
             val context = getContext()
-            
+
             Log.d("FCM_PLUGIN", "RequestPermission: MainActivity instance is ${if (activity != null) "FOUND" else "NULL"}")
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -90,7 +90,7 @@ object FcmNotificationFunctions {
                     Log.e("FCM_PLUGIN", "RequestPermission: Cannot show dialog, Activity is NULL")
                 }
             }
-            
+
             val isEnabled = if (context != null) NotificationManagerCompat.from(context).areNotificationsEnabled() else false
             return BridgeResponse.success(mapOf("status" to if (isEnabled) "granted" else "denied"))
         }

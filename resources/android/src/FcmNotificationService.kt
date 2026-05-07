@@ -1,4 +1,4 @@
-package com.nativephp.plugins.fcm_notification
+package com.denis156.plugins.fcm_notification
 
 import android.util.Log
 import com.google.firebase.messaging.FirebaseMessagingService

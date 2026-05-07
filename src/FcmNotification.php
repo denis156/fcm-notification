@@ -45,7 +45,7 @@ class FcmNotification
 
         if ($result) {
             $decoded = json_decode($result);
-            
+
             // NativePHP BridgeResponse.success membungkus data di dalam 'data'
             return $decoded->data->status ?? $decoded->status ?? null;
         }

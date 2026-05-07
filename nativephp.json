@@ -30,22 +30,22 @@
     "bridge_functions": [
         {
             "name": "FcmNotification.Execute",
-            "android": "com.nativephp.plugins.fcm_notification.FcmNotificationFunctions.Execute",
+            "android": "com.denis156.plugins.fcm_notification.FcmNotificationFunctions.Execute",
             "description": "Menjalankan fungsi utama integrasi FCM"
         },
         {
             "name": "FcmNotification.GetStatus",
-            "android": "com.nativephp.plugins.fcm_notification.FcmNotificationFunctions.GetStatus",
+            "android": "com.denis156.plugins.fcm_notification.FcmNotificationFunctions.GetStatus",
             "description": "Mendapatkan status layanan notifikasi saat ini"
         },
         {
             "name": "FcmNotification.GetToken",
-            "android": "com.nativephp.plugins.fcm_notification.FcmNotificationFunctions.GetToken",
+            "android": "com.denis156.plugins.fcm_notification.FcmNotificationFunctions.GetToken",
             "description": "Mengambil token FCM perangkat"
         },
         {
             "name": "FcmNotification.RequestPermission",
-            "android": "com.nativephp.plugins.fcm_notification.FcmNotificationFunctions.RequestPermission",
+            "android": "com.denis156.plugins.fcm_notification.FcmNotificationFunctions.RequestPermission",
             "description": "Meminta izin notifikasi dari pengguna"
         }
     ],
@@ -70,7 +70,7 @@
         "activities": [],
         "services": [
             {
-                "name": "com.nativephp.plugins.fcm_notification.FcmNotificationService",
+                "name": "com.denis156.plugins.fcm_notification.FcmNotificationService",
                 "exported": false,
                 "intent-filters": [
                     {
